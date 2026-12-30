@@ -3,6 +3,7 @@ import Layout from "../layouts/layout.astro"
 import Header from '../components/header.astro';
 import GitHubCorner from "../components/github-corner.astro";
 import List from "../components/list.astro";
+import Cases from "../components/cases.astro";
 import Techstack from "../components/techstack.astro";
 import portfolio from '../data/portfolio.json';
 import Footer from '../components/footer.astro';
@@ -23,6 +24,7 @@ const my_portfolio = portfolio;
           title={my_portfolio.title}
           items={my_portfolio.items}
         />
+        <Cases />
         <Techstack />
       </main>
       <Footer />

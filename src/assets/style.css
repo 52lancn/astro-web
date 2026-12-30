@@ -218,6 +218,129 @@ a:focus-visible,
   to { --angle: 360deg; }
 }
 
+/* 3D Coverflow carousel for site cases */
+.case-carousel {
+  position: relative;
+  perspective: 1400px;
+  overflow: hidden;
+  padding: 0.5rem 0 1rem;
+}
+.case-stage {
+  position: relative;
+  height: clamp(20rem, 42vw, 34rem);
+  transform-style: preserve-3d;
+}
+.case-slide {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(78%, 56rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.85);
+  transition: transform 0.65s cubic-bezier(0.22, 0.9, 0.3, 1),
+              opacity 0.65s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  will-change: transform, opacity;
+}
+.case-slide.is-active:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 30px 80px -20px rgba(168, 85, 247, 0.55),
+              0 0 0 1px rgba(34, 211, 238, 0.25);
+}
+.case-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.case-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.7s ease;
+}
+.case-slide.is-active:hover .case-frame img {
+  transform: scale(1.03);
+}
+.case-visit {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.6rem;
+  background: rgba(10, 10, 18, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.case-slide.is-active:hover .case-visit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.case-meta {
+  padding: 1rem 1.25rem 1.1rem;
+}
+.case-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 10, 18, 0.7);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.case-nav:hover {
+  background: rgba(168, 85, 247, 0.35);
+  border-color: rgba(168, 85, 247, 0.6);
+  transform: translateY(-50%) scale(1.08);
+}
+.case-prev { left: 0.25rem; }
+.case-next { right: 0.25rem; }
+.case-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+.case-dot.is-active {
+  width: 1.7rem;
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+  border-color: transparent;
+}
+@media (max-width: 640px) {
+  .case-slide { width: 88%; }
+  .case-stage { height: 22rem; }
+  .case-nav { width: 2.25rem; height: 2.25rem; font-size: 1.4rem; }
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .bg-aurora::before,
@@ -227,5 +350,11 @@ a:focus-visible,
   .portfolio-card:hover::before,
   .gradient-text {
     animation: none !important;
+  }
+  .case-slide,
+  .case-dot,
+  .case-nav,
+  .case-frame img {
+    transition: none !important;
   }
 }

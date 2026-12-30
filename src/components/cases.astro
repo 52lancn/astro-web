@@ -1,0 +1,161 @@
+---
+// 案例展示：真实站点首页截图（由 Chrome headless 于 2026-12 截取）
+const cases = [
+  {
+    name: "Qianyu Canvas Art",
+    domain: "qianyuart.com",
+    url: "https://qianyuart.com",
+    image: "/cases/qianyuart.webp",
+    desc: "墙面艺术与装饰画跨境电商独立站，节日主题首屏与新品导购",
+  },
+  {
+    name: "Telizer",
+    domain: "telizer.com",
+    url: "https://telizer.com",
+    image: "/cases/telizer.webp",
+    desc: "翻新数码产品电商站，覆盖手机、笔记本、平板与以旧换新",
+  },
+  {
+    name: "LIZGER",
+    domain: "lizger.com",
+    url: "https://lizger.com",
+    image: "/cases/lizger.webp",
+    desc: "运动鞋、服饰与个性化礼品电商站，支持按收礼人与场景选购",
+  },
+  {
+    name: "AOOCS",
+    domain: "aoocs.com",
+    url: "https://aoocs.com",
+    image: "/cases/aoocs.webp",
+    desc: "Y2K 风格女性时尚独立站，上衣、裤装、鞋包与配饰集合",
+  },
+  {
+    name: "ELYMODA",
+    domain: "elymoda.com",
+    url: "https://elymoda.com",
+    image: "/cases/elymoda.webp",
+    desc: "度假风女装品牌独立站，夏季连衣裙与多币种跨境购物",
+  },
+];
+---
+<section id="cases" class="mx-auto w-full max-w-6xl px-6 py-16">
+  <div class="mb-10 text-center">
+    <span class="kicker">Showcase</span>
+    <h2 class="section-title mt-2">案例展示</h2>
+    <p class="mx-auto mt-3 max-w-lg text-sm text-offset">跨境独立站与品牌官网 · 点击卡片访问站点</p>
+  </div>
+
+  <div class="case-carousel" data-carousel aria-roledescription="carousel" aria-label="案例展示">
+    <div class="case-stage">
+      {
+        cases.map((c, i) => (
+          <a
+            class="case-slide"
+            data-slide={i}
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`访问 ${c.name} (${c.domain})`}
+          >
+            <div class="case-frame">
+              <img src={c.image} alt={`${c.name} 首页截图`} decoding="async" />
+              <span class="case-visit">访问站点 ↗</span>
+            </div>
+            <div class="case-meta">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-base font-semibold text-white">{c.name}</h3>
+                <span class="text-xs text-offset">{c.domain}</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-offset">{c.desc}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <button class="case-nav case-prev" type="button" data-prev aria-label="上一个案例">‹</button>
+    <button class="case-nav case-next" type="button" data-next aria-label="下一个案例">›</button>
+  </div>
+
+  <div class="mt-6 flex items-center justify-center gap-2.5" role="tablist" aria-label="切换案例">
+    {
+      cases.map((c, i) => (
+        <button
+          class="case-dot"
+          type="button"
+          data-go={i}
+          aria-label={`切换到 ${c.name}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          role="tab"
+        ></button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-carousel]");
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
+    const dots = Array.from(document.querySelectorAll<HTMLElement>("[data-go]"));
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-next]");
+    const total = slides.length;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = 0;
+    let timer: number | undefined;
+
+    function render() {
+      slides.forEach((slide, i) => {
+        let offset = (i - active + total) % total;
+        if (offset > total / 2) offset -= total;
+        const abs = Math.abs(offset);
+        slide.style.transform = `translateX(${offset * 58}%) scale(${1 - abs * 0.16}) rotateY(${-offset * 18}deg)`;
+        slide.style.opacity = abs === 0 ? "1" : abs === 1 ? "0.55" : "0.14";
+        slide.style.zIndex = String(total - abs * 2);
+        slide.style.pointerEvents = abs === 0 ? "auto" : "none";
+        slide.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+        slide.classList.toggle("is-active", abs === 0);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === active);
+        dot.setAttribute("aria-selected", i === active ? "true" : "false");
+      });
+    }
+
+    function go(index: number) {
+      active = (index + total) % total;
+      render();
+    }
+
+    function start() {
+      if (reduced) return;
+      stop();
+      timer = window.setInterval(() => go(active + 1), 4800);
+    }
+
+    function stop() {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    }
+
+    prev?.addEventListener("click", () => { go(active - 1); start(); });
+    next?.addEventListener("click", () => { go(active + 1); start(); });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => { go(i); start(); }));
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+
+    let touchX = 0;
+    root.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+    root.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+      start();
+    }, { passive: true });
+
+    render();
+    start();
+  }
+</script>
