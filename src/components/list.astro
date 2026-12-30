@@ -12,7 +12,7 @@ const { title, items } = Astro.props;
   <div class="mb-10 text-center">
     <span class="kicker">Projects</span>
     <h2 class="section-title mt-2">{title}</h2>
-    <p class="mx-auto mt-3 max-w-lg text-sm text-offset">我近期参与与维护的一些开源项目</p>
+    <p class="mx-auto mt-3 max-w-lg text-sm text-offset">我近期参与与维护的项目</p>
   </div>
 
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -23,8 +23,11 @@ const { title, items } = Astro.props;
             title={item.title}
             description={item.description}
             url={item.url}
+            urlLabel={item.urlLabel}
+            demos={item.demos}
             github={item.github}
             stack={item.stack}
+            badge={item.badge}
           />
         )
       })

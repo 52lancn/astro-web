@@ -1,26 +1,61 @@
 {
-    "title":"个人作品",
-    "items":[
+    "title": "个人作品",
+    "items": [
         {
-            "title":"shadcn-admin",
-            "description":"基于 shadcn/ui + go-zero 的全栈管理后台：React 18 + TypeScript + Vite 前端，Go 后端 + MySQL + Redis，Docker Compose 一键启动" ,
-            "url":"https://shadcn-admin.52lan.cn",
+            "title": "ERP 系统",
+            "description": "某某机械科技有限公司供应链 / ERP 管理系统（WinForms 迁移版）：从桌面到浏览器，贯通采购、仓储、生产（MRP II）、销售、售后 CSM、应收应付、基础数据与报表八大业务，保留原 syModule 三级权限模型与岗位化菜单，同源 BFF 代理保证令牌不下发浏览器。",
+            "url": "https://erp.52lan.cn/login",
+            "urlLabel": "后台演示",
+            "github": "",
+            "stack": ["Next.js", "Web ERP", "MRP II", "三级权限"]
+        },
+        {
+            "title": "渠道小店系统",
+            "description": "Channel Commerce Console：一条链接进、整间店铺出。一套控制台串起商品采集、图片规范尺寸与白底化处理、宝塔建站与站点批量部署、渠道授权以及订单与利润核算的完整流水线。",
+            "url": "https://caiji.52lan.cn/login",
+            "urlLabel": "后台演示",
+            "github": "",
+            "stack": ["Next.js", "多源采集", "宝塔建站", "订单核算"]
+        },
+        {
+            "title": "B2B 外贸站点 · CIVILGROUP",
+            "description": "面向工程与建材出海的 B2B 多语言站点：展示产品分类、工程案例、公司新闻与联系入口，配套 B2B 站点 CMS 内容管理后台，前台展示与后台维护一体化。",
+            "url": "https://b2b.52lan.cn/",
+            "urlLabel": "前台演示",
+            "demos": [
+                { "label": "前台演示", "url": "https://b2b.52lan.cn/" },
+                { "label": "后台演示", "url": "https://b2b.52lan.cn/admin" }
+            ],
+            "github": "",
+            "stack": ["Next.js", "多语言", "B2B CMS", "内容管理"]
+        },
+        {
+            "title": "B2C 商城 · Aurora Atelier",
+            "description": "画框、画布与定制肖像的跨境 B2C 商城：按艺术系列组织商品集合，支持账户、购物车与在线选购；配套店铺控制台，统一管理商品、订单、客户与内容。",
+            "url": "https://b2c.52lan.cn/",
+            "urlLabel": "前台演示",
+            "demos": [
+                { "label": "前台演示", "url": "https://b2c.52lan.cn/" },
+                { "label": "后台演示", "url": "https://b2c.52lan.cn/admin" }
+            ],
+            "github": "",
+            "stack": ["Next.js", "B2C 商城", "商品与订单", "店铺后台"]
+        },
+        {
+            "title": "shadcn-admin",
+            "badge": "开源",
+            "description": "基于 shadcn/ui + go-zero 的全栈管理后台：React 18 + TypeScript + Vite 前端，Go 后端 + MySQL + Redis，Docker Compose 一键启动" ,
+            "url": "https://shadcn-admin.52lan.cn",
             "github": "https://github.com/52lancn/shadcn-admin",
             "stack": ["React", "TypeScript", "Go", "MySQL", "Redis", "Docker"]
         },
         {
-            "title":"vue-admin",
-            "description":"基于 Vue 3 + TypeScript + Vite + Arco Design Vue 构建的现代化中后台管理系统模板，内置权限、ECharts 可视化与多环境部署" ,
-            "url":"https://vue-admin.52lan.cn",
+            "title": "vue-admin",
+            "badge": "开源",
+            "description": "基于 Vue 3 + TypeScript + Vite + Arco Design Vue 构建的现代化中后台管理系统模板，内置权限、ECharts 可视化与多环境部署" ,
+            "url": "https://vue-admin.52lan.cn",
             "github": "https://github.com/52lancn/vue-admin",
             "stack": ["Vue 3", "TypeScript", "Vite", "Arco Design", "ECharts", "Pinia"]
-        },
-        {
-            "title":"astro-web",
-            "description":"基于 Astro 7 + Tailwind CSS 4 构建的个人作品展示静态站点（即本仓库）" ,
-            "url":"https://52lan.cn",
-            "github": "https://github.com/52lancn/astro-web",
-            "stack": ["Astro", "Tailwind CSS", "TypeScript"]
         }
     ]
 }
