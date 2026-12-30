@@ -18,16 +18,12 @@
             "stack": ["Next.js", "多源采集", "宝塔建站", "订单核算"]
         },
         {
-            "title": "B2B 外贸站点 · CIVILGROUP",
-            "description": "面向工程与建材出海的多语言 B2B 站点：支持 12 种语言切换，提供产品分类与详情、工程案例、公司与行业新闻及联系入口；配套 CMS 后台统一维护产品、案例、新闻与站点内容，前台展示与后台运营一体化。",
-            "url": "https://b2b.52lan.cn/",
-            "urlLabel": "前台演示",
-            "demos": [
-                { "label": "前台演示", "url": "https://b2b.52lan.cn/" },
-                { "label": "后台演示", "url": "https://b2b.52lan.cn/admin" }
-            ],
-            "github": "",
-            "stack": ["Next.js", "12 语种", "B2B CMS", "内容管理"]
+            "title": "shadcn-admin",
+            "badge": "开源",
+            "description": "基于 shadcn/ui + go-zero 的全栈管理后台：React 18 + TypeScript + Vite 前端，Go 后端 + MySQL + Redis，Docker Compose 一键启动" ,
+            "url": "https://shadcn-admin.52lan.cn",
+            "github": "https://github.com/52lancn/shadcn-admin",
+            "stack": ["React", "TypeScript", "Go", "MySQL", "Redis", "Docker"]
         },
         {
             "title": "B2C 商城 · Aurora Atelier",
@@ -42,12 +38,16 @@
             "stack": ["Next.js", "B2C 商城", "商品与订单", "店铺后台"]
         },
         {
-            "title": "shadcn-admin",
-            "badge": "开源",
-            "description": "基于 shadcn/ui + go-zero 的全栈管理后台：React 18 + TypeScript + Vite 前端，Go 后端 + MySQL + Redis，Docker Compose 一键启动" ,
-            "url": "https://shadcn-admin.52lan.cn",
-            "github": "https://github.com/52lancn/shadcn-admin",
-            "stack": ["React", "TypeScript", "Go", "MySQL", "Redis", "Docker"]
+            "title": "B2B 外贸站点 · CIVILGROUP",
+            "description": "面向工程与建材出海的多语言 B2B 站点：支持 12 种语言切换，提供产品分类与详情、工程案例、公司与行业新闻及联系入口；配套 CMS 后台统一维护产品、案例、新闻与站点内容，前台展示与后台运营一体化。",
+            "url": "https://b2b.52lan.cn/",
+            "urlLabel": "前台演示",
+            "demos": [
+                { "label": "前台演示", "url": "https://b2b.52lan.cn/" },
+                { "label": "后台演示", "url": "https://b2b.52lan.cn/admin" }
+            ],
+            "github": "",
+            "stack": ["Next.js", "12 语种", "B2B CMS", "内容管理"]
         },
         {
             "title": "vue-admin",
